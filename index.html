@@ -9,13 +9,14 @@
 <style>
 /* ============================= TOKENS ============================= */
 :root{
-  --bg-1:#071A3D; --bg-2:#172B68; --bg-3:#312E81;
-  --teal:#5EEAD4; --violet:#A78BFA; --amber:#FBBF24;
-  --success:#34D399; --warning:#FBBF24; --error:#FB7185; --info:#60A5FA;
-  --text:#F8FAFC; --muted:#94A3B8;
-  --glass-bg:rgba(255,255,255,.07); --glass-border:rgba(255,255,255,.12);
+  --bg-1:#0B0F19; --bg-2:#10141F; --bg-3:#161A26;
+  --teal:#E5FF00; --violet:#C6D400; --amber:#EFFF66;
+  --success:#8FC97A; --warning:#EFFF66; --error:#F0857A; --info:#C6D400;
+  --text:#FCFBF4; --muted:#9AA0AE;
+  --on-accent:#0B0F19;
+  --glass-bg:rgba(229,255,0,.05); --glass-border:rgba(252,251,244,.16);
   --radius:20px;
-  --shadow:0 20px 60px rgba(0,0,0,.35);
+  --shadow:0 20px 60px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box; margin:0; padding:0;}
 html{scroll-behavior:smooth;}
@@ -30,7 +31,7 @@ body{
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
 }
-::selection{background:var(--teal); color:#071A3D;}
+::selection{background:var(--teal); color:var(--on-accent);}
 a{color:inherit;}
 button{font-family:inherit;}
 .container{max-width:1180px; margin:0 auto; padding:0 24px;}
@@ -47,7 +48,7 @@ button{font-family:inherit;}
 }
 .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto;}
 .logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; letter-spacing:-0.02em; cursor:pointer;}
-.logo-mark{width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,var(--teal),var(--info)); display:flex; align-items:center; justify-content:center; color:#071A3D; font-weight:800; font-size:15px;}
+.logo-mark{width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,var(--teal),var(--info)); display:flex; align-items:center; justify-content:center; color:var(--on-accent); font-weight:800; font-size:15px;}
 .nav-links{display:flex; gap:28px; align-items:center;}
 .nav-links a{font-size:14.5px; color:var(--muted); text-decoration:none; transition:color .2s;}
 .nav-links a:hover{color:var(--text);}
@@ -57,10 +58,10 @@ button{font-family:inherit;}
 }
 .btn:active{transform:scale(.97);}
 .btn-primary{
-  background:linear-gradient(90deg,var(--teal),var(--info)); color:#071A3D; padding:12px 22px; font-size:14.5px;
-  box-shadow:0 8px 24px rgba(94,234,212,.25);
+  background:linear-gradient(90deg,var(--teal),var(--info)); color:var(--on-accent); padding:12px 22px; font-size:14.5px;
+  box-shadow:0 8px 24px rgba(229,255,0,.25);
 }
-.btn-primary:hover{box-shadow:0 10px 30px rgba(94,234,212,.4); transform:translateY(-1px);}
+.btn-primary:hover{box-shadow:0 10px 30px rgba(229,255,0,.4); transform:translateY(-1px);}
 .btn-ghost{background:var(--glass-bg); border:1px solid var(--glass-border); color:var(--text); padding:12px 20px; font-size:14.5px;}
 .btn-ghost:hover{background:rgba(255,255,255,.12);}
 .btn-sm{padding:9px 16px; font-size:13.5px; border-radius:10px;}
@@ -73,7 +74,7 @@ button{font-family:inherit;}
 .hero-inner{display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center;}
 .eyebrow{
   display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--teal); background:rgba(94,234,212,.1); border:1px solid rgba(94,234,212,.25); padding:7px 14px; border-radius:100px; margin-bottom:22px;
+  color:var(--teal); background:rgba(229,255,0,.1); border:1px solid rgba(229,255,0,.25); padding:7px 14px; border-radius:100px; margin-bottom:22px;
   animation:fadeInUp .7s ease both;
 }
 .hero h1{font-size:clamp(34px,5vw,54px); line-height:1.08; font-weight:800; letter-spacing:-0.03em; margin-bottom:20px; animation:fadeInUp .7s .08s ease both;}
@@ -81,20 +82,19 @@ button{font-family:inherit;}
 .hero p{font-size:17px; color:var(--muted); line-height:1.65; max-width:520px; margin-bottom:32px; animation:fadeInUp .7s .16s ease both;}
 .hero-actions{display:flex; gap:14px; flex-wrap:wrap; animation:fadeInUp .7s .24s ease both;}
 .hero-visual{position:relative; height:420px; animation:fadeInUp .9s .2s ease both;}
-.float-card{
-  position:absolute; background:var(--glass-bg); border:1px solid var(--glass-border); backdrop-filter:blur(16px);
-  border-radius:16px; padding:16px 18px; box-shadow:var(--shadow); animation:float 5.5s ease-in-out infinite;
+.hero-illustration{
+  position:relative; width:100%; height:100%;
+  animation:float 6s ease-in-out infinite;
 }
-.float-card .fc-label{font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
-.float-card .fc-value{font-size:22px; font-weight:700; letter-spacing:-0.02em;}
-.fc1{top:6%; left:2%; animation-delay:0s;}
-.fc2{top:38%; right:0; animation-delay:1.2s;}
-.fc3{bottom:20%; left:12%; animation-delay:2.4s;}
-.fc4{bottom:0; right:14%; animation-delay:.6s;}
-.fc-accent{color:var(--teal);}
-.fc-green{color:var(--success);}
-.fc-amber{color:var(--amber);}
+.hero-illustration svg{display:block;}
+.income-label{animation:incomeIn .7s .1s cubic-bezier(.16,1,.3,1) both;}
+@keyframes incomeIn{from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);}}
+.tax-layer{animation:taxIn .7s cubic-bezier(.16,1,.3,1) both;}
+@keyframes taxIn{from{opacity:0; transform:scale(.88) translateY(18px);} to{opacity:1; transform:scale(1) translateY(0);}}
+.glow-pulse{animation:glowPulse 3.4s ease-in-out infinite;}
+@keyframes glowPulse{0%,100%{opacity:.06;} 50%{opacity:.14;}}
 @keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+@media (max-width:520px){ }
 @keyframes fadeInUp{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);}}
 
 /* ============================= SECTIONS ============================= */
@@ -110,7 +110,7 @@ button{font-family:inherit;}
   background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--radius); padding:28px;
   backdrop-filter:blur(16px); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.card:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:rgba(255,255,255,.22);}
+.card:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:rgba(252,251,244,.24);}
 .card-icon{width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;}
 .card h3{font-size:17px; font-weight:700; margin-bottom:8px;}
 .card p{font-size:14.5px; color:var(--muted); line-height:1.6;}
@@ -119,15 +119,15 @@ button{font-family:inherit;}
 .trust-banner{
   margin-top:36px; text-align:center; font-size:13.5px; color:var(--muted); border-top:1px solid var(--glass-border); padding-top:28px; line-height:1.7;
 }
-.trust-banner a{color:var(--teal); text-decoration:none; border-bottom:1px dotted rgba(94,234,212,.5);}
+.trust-banner a{color:var(--teal); text-decoration:none; border-bottom:1px dotted rgba(229,255,0,.5);}
 
 /* ============================= WIZARD ============================= */
 .wizard-wrap{padding:56px 0 100px;}
 .progress-track{display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:44px; flex-wrap:wrap;}
 .progress-step{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); font-weight:600;}
 .progress-dot{width:28px; height:28px; border-radius:50%; background:var(--glass-bg); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center; font-size:12px; transition:all .3s ease;}
-.progress-step.active .progress-dot{background:linear-gradient(135deg,var(--teal),var(--info)); color:#071A3D; border-color:transparent;}
-.progress-step.done .progress-dot{background:var(--success); color:#071A3D; border-color:transparent;}
+.progress-step.active .progress-dot{background:linear-gradient(135deg,var(--teal),var(--info)); color:var(--on-accent); border-color:transparent;}
+.progress-step.done .progress-dot{background:var(--success); color:var(--on-accent); border-color:transparent;}
 .progress-step.active{color:var(--text);}
 .progress-line{width:34px; height:1px; background:var(--glass-border);}
 
@@ -159,7 +159,7 @@ select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns
   padding:10px 18px; border-radius:100px; border:1px solid var(--glass-border); background:rgba(255,255,255,.05);
   cursor:pointer; font-size:14px; font-weight:600; transition:all .2s ease; color:var(--muted);
 }
-.pill.active{background:linear-gradient(90deg,var(--teal),var(--info)); color:#071A3D; border-color:transparent;}
+.pill.active{background:linear-gradient(90deg,var(--teal),var(--info)); color:var(--on-accent); border-color:transparent;}
 
 .source-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:8px;}
 .source-card{
@@ -168,8 +168,8 @@ select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns
 }
 .source-card .icon{font-size:26px; margin-bottom:8px; display:block;}
 .source-card .name{font-size:13.5px; font-weight:600;}
-.source-card.selected{border-color:var(--teal); background:rgba(94,234,212,.1); box-shadow:0 0 0 1px var(--teal) inset;}
-.source-card .check{position:absolute; top:8px; right:10px; width:16px; height:16px; border-radius:50%; background:var(--teal); color:#071A3D; font-size:10px; display:none; align-items:center; justify-content:center; font-weight:800;}
+.source-card.selected{border-color:var(--teal); background:rgba(229,255,0,.1); box-shadow:0 0 0 1px var(--teal) inset;}
+.source-card .check{position:absolute; top:8px; right:10px; width:16px; height:16px; border-radius:50%; background:var(--teal); color:var(--on-accent); font-size:10px; display:none; align-items:center; justify-content:center; font-weight:800;}
 .source-card.selected .check{display:flex;}
 
 .income-detail{border-top:1px solid var(--glass-border); margin-top:24px; padding-top:24px; animation:fadeInUp .35s ease both;}
@@ -182,7 +182,7 @@ select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns
   background:rgba(255,255,255,.03); cursor:pointer; transition:all .2s ease;
 }
 .check-row:hover{background:rgba(255,255,255,.06);}
-.check-row.checked{border-color:rgba(94,234,212,.4); background:rgba(94,234,212,.06);}
+.check-row.checked{border-color:rgba(229,255,0,.4); background:rgba(229,255,0,.06);}
 .check-row input[type=checkbox]{width:18px; height:18px; accent-color:var(--teal); cursor:pointer; flex-shrink:0;}
 .check-row label{flex:1; font-size:14.5px; cursor:pointer;}
 .check-amount{width:150px; animation:fadeInUp .25s ease both;}
@@ -207,7 +207,7 @@ select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns
 .proc-item{display:flex; align-items:center; gap:12px; font-size:14.5px; color:var(--muted); padding:8px 0; opacity:0; animation:fadeInUp .4s ease forwards;}
 .proc-item .tick{width:20px; height:20px; border-radius:50%; border:1.5px solid var(--glass-border); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0;}
 .proc-item.done{color:var(--text);}
-.proc-item.done .tick{background:var(--success); border-color:var(--success); color:#071A3D;}
+.proc-item.done .tick{background:var(--success); border-color:var(--success); color:var(--on-accent);}
 
 /* ============================= RESULTS ============================= */
 .results-wrap{padding:56px 0 110px;}
@@ -221,15 +221,15 @@ select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns
 .regime-card{
   background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:20px; padding:28px; position:relative; transition:all .25s ease;
 }
-.regime-card.winner{border-color:var(--success); box-shadow:0 0 0 1px var(--success) inset, 0 20px 50px rgba(52,211,153,.12);}
+.regime-card.winner{border-color:var(--success); box-shadow:0 0 0 1px var(--success) inset, 0 20px 50px rgba(143,201,122,.12);}
 .regime-card .rc-tag{font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;}
 .regime-card .rc-amount{font-size:32px; font-weight:800; letter-spacing:-0.02em; margin-bottom:10px;}
 .regime-card .rc-status{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; padding:5px 12px; border-radius:100px;}
-.rc-status.lower{background:rgba(52,211,153,.15); color:var(--success);}
-.rc-status.higher{background:rgba(251,113,133,.12); color:var(--error);}
+.rc-status.lower{background:rgba(143,201,122,.15); color:var(--success);}
+.rc-status.higher{background:rgba(240,133,122,.12); color:var(--error);}
 
 .diff-banner{
-  text-align:center; background:linear-gradient(90deg,rgba(94,234,212,.1),rgba(167,139,250,.1)); border:1px solid var(--glass-border);
+  text-align:center; background:linear-gradient(90deg,rgba(229,255,0,.1),rgba(198,212,0,.1)); border:1px solid var(--glass-border);
   border-radius:18px; padding:22px; margin-bottom:44px;
 }
 .diff-banner .d-label{font-size:13px; color:var(--muted); margin-bottom:6px;}
@@ -258,8 +258,8 @@ select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns
 
 .sim-panel .slider-row{display:flex; align-items:center; gap:16px; margin:26px 0;}
 input[type=range]{-webkit-appearance:none; flex:1; height:6px; border-radius:4px; background:rgba(255,255,255,.12); outline:none;}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--teal); cursor:pointer; box-shadow:0 0 0 6px rgba(94,234,212,.15);}
-input[type=range]::-moz-range-thumb{width:20px; height:20px; border-radius:50%; background:var(--teal); cursor:pointer; border:none; box-shadow:0 0 0 6px rgba(94,234,212,.15);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--teal); cursor:pointer; box-shadow:0 0 0 6px rgba(229,255,0,.15);}
+input[type=range]::-moz-range-thumb{width:20px; height:20px; border-radius:50%; background:var(--teal); cursor:pointer; border:none; box-shadow:0 0 0 6px rgba(229,255,0,.15);}
 .sim-result{display:grid; grid-template-columns:1fr 1fr; gap:18px; text-align:center;}
 .sim-box{background:rgba(255,255,255,.04); border-radius:14px; padding:18px;}
 .sim-box .sb-label{font-size:12px; color:var(--muted); margin-bottom:8px;}
@@ -329,6 +329,7 @@ footer{border-top:1px solid var(--glass-border); padding:48px 0 32px; margin-top
     <div class="nav-links">
       <a href="#home" onclick="goHome()">Home</a>
       <a href="#how" onclick="goHome()">How It Works</a>
+      <a href="#" onclick="goLearn(); return false;">Learn</a>
       <a href="#rules" onclick="goHome()">Tax Rules</a>
       <a href="#about" onclick="goHome()">About</a>
     </div>
@@ -353,10 +354,38 @@ footer{border-top:1px solid var(--glass-border); padding:48px 0 32px; margin-top
         </div>
       </div>
       <div class="hero-visual">
-        <div class="float-card fc1"><div class="fc-label">Annual Income</div><div class="fc-value">₹12,50,000</div></div>
-        <div class="float-card fc2"><div class="fc-label">New Regime</div><div class="fc-value fc-accent">₹41,600</div></div>
-        <div class="float-card fc3"><div class="fc-label">Old Regime</div><div class="fc-value fc-amber">₹1,45,600</div></div>
-        <div class="float-card fc4"><div class="fc-label">Potential Difference</div><div class="fc-value fc-green">₹1,04,000</div></div>
+        <div class="hero-illustration">
+          <svg viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <defs>
+              <linearGradient id="taxTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F5FF99"/>
+                <stop offset="45%" stop-color="#E5FF00"/>
+                <stop offset="100%" stop-color="#C6D400"/>
+              </linearGradient>
+              <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="18"/>
+              </filter>
+            </defs>
+
+            <!-- ambient glow behind lettering -->
+            <ellipse class="glow-pulse" cx="230" cy="255" rx="175" ry="110" fill="#E5FF00" filter="url(#softBlur)"/>
+
+            <!-- INCOME (above) -->
+            <text class="income-label" x="230" y="128" font-family="Inter,sans-serif" font-size="42" font-weight="700"
+                  fill="#FCFBF4" text-anchor="middle" letter-spacing="9">INCOME</text>
+
+            <!-- TAX — extruded 3D-style block lettering (stacked offset layers, dark to light) -->
+            <g class="tax-layer" style="animation-delay:.16s">
+              <text x="242" y="336" font-family="Inter,sans-serif" font-size="150" font-weight="800" fill="#05070A" text-anchor="middle" letter-spacing="2">TAX</text>
+              <text x="239" y="332" font-family="Inter,sans-serif" font-size="150" font-weight="800" fill="#181B05" text-anchor="middle" letter-spacing="2">TAX</text>
+              <text x="236" y="328" font-family="Inter,sans-serif" font-size="150" font-weight="800" fill="#333900" text-anchor="middle" letter-spacing="2">TAX</text>
+              <text x="233" y="324" font-family="Inter,sans-serif" font-size="150" font-weight="800" fill="#565F00" text-anchor="middle" letter-spacing="2">TAX</text>
+              <text x="230" y="320" font-family="Inter,sans-serif" font-size="150" font-weight="800" fill="#8A9400" text-anchor="middle" letter-spacing="2">TAX</text>
+              <text x="227" y="316" font-family="Inter,sans-serif" font-size="150" font-weight="800" fill="#C6D400" text-anchor="middle" letter-spacing="2">TAX</text>
+              <text x="224" y="312" font-family="Inter,sans-serif" font-size="150" font-weight="800" fill="url(#taxTop)" stroke="#0B0F19" stroke-opacity=".35" stroke-width="1.5" paint-order="stroke" text-anchor="middle" letter-spacing="2">TAX</text>
+            </g>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
@@ -383,15 +412,15 @@ footer{border-top:1px solid var(--glass-border); padding:48px 0 32px; margin-top
       </div>
       <div class="grid-3">
         <div class="card reveal">
-          <div class="card-icon" style="background:rgba(94,234,212,.12); color:var(--teal);">🔍</div>
+          <div class="card-icon" style="background:rgba(229,255,0,.12); color:var(--teal);">🔍</div>
           <h3>Transparent calculations</h3><p>See exactly how your tax was calculated — every deduction, slab, and rebate is shown, not hidden behind a black box.</p>
         </div>
         <div class="card reveal">
-          <div class="card-icon" style="background:rgba(167,139,250,.12); color:var(--violet);">📅</div>
+          <div class="card-icon" style="background:rgba(198,212,0,.12); color:var(--violet);">📅</div>
           <h3>Tax-year specific</h3><p>Rules are tied to a specific assessment year and versioned — nothing is hard-coded or guessed.</p>
         </div>
         <div class="card reveal">
-          <div class="card-icon" style="background:rgba(96,165,250,.12); color:var(--info);">🔒</div>
+          <div class="card-icon" style="background:rgba(198,212,0,.12); color:var(--info);">🔒</div>
           <h3>No document uploads</h3><p>Your calculation starts with information you type in. Nothing sensitive ever needs to leave your browser.</p>
         </div>
       </div>
@@ -437,6 +466,112 @@ footer{border-top:1px solid var(--glass-border); padding:48px 0 32px; margin-top
   <div class="container results-wrap" id="results-container"></div>
 </div>
 
+<!-- ============================= LEARN ============================= -->
+<div id="view-learn" class="hidden">
+  <section class="hero" style="padding:76px 0 20px;">
+    <div class="container" style="max-width:760px;">
+      <div class="eyebrow">● General awareness, not advice</div>
+      <h1 style="font-size:clamp(30px,4.4vw,44px);">Learn the <span class="accent">basics</span> of income tax.</h1>
+      <p>A plain-language primer on how Indian income tax works — the two regimes, what each one offers, and when returns are due. Nothing here is personalized; use the calculator for your own numbers.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container" style="max-width:900px;">
+
+      <div class="panel reveal in">
+        <h3>📘 What is Income Tax?</h3>
+        <p class="muted" style="font-size:14.5px; line-height:1.8;">
+          Income tax is a direct tax the Government of India levies on the income earned by individuals, HUFs, firms, and companies in a financial year. For individuals, it's collected under the Income Tax Act, and the amount you owe depends on your total taxable income after allowed deductions, the tax slab rates that apply, and which of the two available regimes — Old or New — you choose. India follows a <b>progressive/slab system</b>: different portions of your income are taxed at different rates, so a higher income doesn't mean your entire income is taxed at the top rate — only the portion that falls in that slab is.
+        </p>
+      </div>
+
+      <div class="panel reveal in">
+        <h3>🧭 Old Tax Regime</h3>
+        <p class="muted" style="font-size:14.5px; line-height:1.7; margin-bottom:18px;">The traditional system, with more deductions and exemptions available but higher slab rates. Best suited to taxpayers who invest heavily in eligible instruments or have large deductible expenses like home loan interest or HRA.</p>
+        <table class="review-table">
+          <tr><td colspan="2" class="review-section-title">Slabs (below 60 years)</td></tr>
+          <tr><td>Up to ₹2,50,000</td><td>Nil</td></tr>
+          <tr><td>₹2,50,001 – ₹5,00,000</td><td>5%</td></tr>
+          <tr><td>₹5,00,001 – ₹10,00,000</td><td>20%</td></tr>
+          <tr><td>Above ₹10,00,000</td><td>30%</td></tr>
+        </table>
+        <div class="field-hint" style="margin:10px 0 18px;">Senior citizens (60–80) get a ₹3,00,000 exemption limit; super senior citizens (80+) get ₹5,00,000 — both before the same 20%/30% slabs apply.</div>
+        <div class="review-section-title" style="margin-top:0;">Common deductions &amp; exemptions available</div>
+        <p class="muted" style="font-size:14px; line-height:1.85;">
+          • <b>Section 80C</b> — up to ₹1,50,000 for EPF, PPF, ELSS, life insurance, home loan principal, and more<br>
+          • <b>Section 80D</b> — health insurance premiums (₹25,000, or ₹50,000 if a senior citizen is covered)<br>
+          • <b>Section 80CCD(1B)</b> — an additional ₹50,000 for NPS contributions, on top of 80C<br>
+          • <b>Section 24(b)</b> — home loan interest, up to ₹2,00,000 for a self-occupied property<br>
+          • <b>Section 80E</b> — education loan interest, no upper limit<br>
+          • <b>HRA</b> — house rent allowance exemption for salaried employees who pay rent<br>
+          • Standard deduction of ₹50,000 for salaried individuals and pensioners
+        </p>
+      </div>
+
+      <div class="panel reveal in">
+        <h3>✨ New Tax Regime</h3>
+        <p class="muted" style="font-size:14.5px; line-height:1.7; margin-bottom:18px;">The default regime since AY 2024-25. Lower slab rates across more bands, a higher basic exemption, and a larger standard deduction — but almost none of the Old Regime's deductions apply. Suits taxpayers with few deductions to claim.</p>
+        <table class="review-table">
+          <tr><td colspan="2" class="review-section-title">Slabs (all ages, same)</td></tr>
+          <tr><td>Up to ₹4,00,000</td><td>Nil</td></tr>
+          <tr><td>₹4,00,001 – ₹8,00,000</td><td>5%</td></tr>
+          <tr><td>₹8,00,001 – ₹12,00,000</td><td>10%</td></tr>
+          <tr><td>₹12,00,001 – ₹16,00,000</td><td>15%</td></tr>
+          <tr><td>₹16,00,001 – ₹20,00,000</td><td>20%</td></tr>
+          <tr><td>₹20,00,001 – ₹24,00,000</td><td>25%</td></tr>
+          <tr><td>Above ₹24,00,000</td><td>30%</td></tr>
+        </table>
+        <div class="field-hint" style="margin:10px 0 18px;">A ₹60,000 rebate under Section 87A means taxable income up to ₹12,00,000 is effectively tax-free — and with the ₹75,000 standard deduction, salaried individuals pay nothing up to roughly ₹12,75,000 gross salary.</div>
+        <div class="review-section-title" style="margin-top:0;">What's still allowed</div>
+        <p class="muted" style="font-size:14px; line-height:1.85;">
+          • Standard deduction of ₹75,000 for salaried individuals and pensioners<br>
+          • Section 80CCD(2) — employer's contribution to NPS<br>
+          • Section 24(b) — interest on a home loan, but only for a <b>let-out</b> property, not self-occupied<br>
+          • Section 80CCH — Agnipath Scheme contributions
+        </p>
+        <div class="field-hint" style="margin-top:10px;">Most other exemptions and deductions — 80C, 80D, HRA, and others — are <b>not available</b> under the New Regime.</div>
+      </div>
+
+      <div class="panel reveal in">
+        <h3>⚖️ Which regime is right?</h3>
+        <p class="muted" style="font-size:14.5px; line-height:1.8;">
+          There's no universal answer — it depends on how much you can legitimately claim in deductions. As a rough starting point: if your eligible deductions (80C + 80D + NPS + home loan interest + HRA, etc.) add up to a large share of your income, the Old Regime may work out lower. If you have few deductions, the New Regime's wider slabs and larger standard deduction usually win. The only way to know for sure is to run your actual numbers — that's exactly what the <a href="#" onclick="startWizard(); return false;" style="color:var(--teal);">TaxPilot calculator</a> does.
+        </p>
+      </div>
+
+      <div class="panel reveal in">
+        <h3>📅 Important Filing Dates — AY 2026-27 (FY 2025-26)</h3>
+        <table class="review-table">
+          <tr><td>Salaried individuals &amp; others not requiring audit (ITR-1, ITR-2)</td><td>31 July 2026</td></tr>
+          <tr><td>Business/profession, non-audit (ITR-3, ITR-4)</td><td>31 August 2026</td></tr>
+          <tr><td>Accounts requiring tax audit</td><td>31 October 2026</td></tr>
+          <tr><td>Belated / late return</td><td>31 December 2026</td></tr>
+        </table>
+        <div class="field-hint" style="margin-top:10px;">Missing your due date can mean a late fee under Section 234F (₹1,000–₹5,000), interest on any unpaid tax, and losing the ability to carry forward certain losses. The CBDT can extend deadlines by notification — always confirm the current date on <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener" style="color:var(--teal);">incometax.gov.in</a> before relying on it.</div>
+      </div>
+
+      <div class="panel reveal in">
+        <h3>❓ Quick answers</h3>
+        <div class="review-section-title" style="margin-top:0;">Do I have to pick a regime permanently?</div>
+        <p class="muted" style="font-size:14px; line-height:1.7; margin-bottom:14px;">No. Salaried individuals can switch between regimes each year when filing their return. Those with business/professional income face more restrictions on switching back and forth.</p>
+        <div class="review-section-title">Is the New Regime compulsory?</div>
+        <p class="muted" style="font-size:14px; line-height:1.7; margin-bottom:14px;">It's the default, but you can opt out and choose the Old Regime each year (salaried) by selecting it in your return, or via Form 10-IEA (business/profession).</p>
+        <div class="review-section-title">What if my income is below the exemption limit?</div>
+        <p class="muted" style="font-size:14px; line-height:1.7; margin-bottom:0;">You generally don't owe tax, but filing may still be worthwhile — e.g. to claim a TDS refund or to build an income record — and can be mandatory if certain other conditions apply (large deposits, foreign travel spend, etc.).</p>
+      </div>
+
+      <div class="trust-banner reveal in">
+        <p>Sourced from the <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax Department of India</a>. This page is general awareness content, not personalized advice — for your own numbers, use the <a href="#" onclick="startWizard(); return false;">calculator</a>.</p>
+      </div>
+
+      <div style="text-align:center; margin-top:8px;">
+        <button class="btn btn-primary" onclick="startWizard()">Calculate My Tax →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ============================= FOOTER ============================= -->
 <footer>
   <div class="container footer-inner">
@@ -448,6 +583,7 @@ footer{border-top:1px solid var(--glass-border); padding:48px 0 32px; margin-top
       <div class="footer-col">
         <h5>Product</h5>
         <a href="#" onclick="startWizard(); return false;">Calculator</a>
+        <a href="#" onclick="goLearn(); return false;">Learn</a>
         <a href="#about" onclick="goHome()">Methodology</a>
         <a href="#rules" onclick="goHome()">Tax Rules</a>
       </div>
@@ -564,8 +700,19 @@ function goHome(){
   document.getElementById('view-wizard').classList.add('hidden');
   document.getElementById('view-processing').classList.add('hidden');
   document.getElementById('view-results').classList.add('hidden');
+  document.getElementById('view-learn').classList.add('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 }
+function goLearn(){
+  document.getElementById('view-home').classList.add('hidden');
+  document.getElementById('view-wizard').classList.add('hidden');
+  document.getElementById('view-processing').classList.add('hidden');
+  document.getElementById('view-results').classList.add('hidden');
+  document.getElementById('view-learn').classList.remove('hidden');
+  document.querySelectorAll('#view-learn .reveal').forEach(el=>revealObserverSafe(el));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function revealObserverSafe(el){ if(window.__revealObs) window.__revealObs.observe(el); }
 function toggleMobileMenu(){ /* placeholder for simple builds */ scrollToId('how'); }
 
 /* ===================== SLAB TAX CALC ===================== */
@@ -705,6 +852,7 @@ function startWizard(){
   document.getElementById('view-home').classList.add('hidden');
   document.getElementById('view-results').classList.add('hidden');
   document.getElementById('view-processing').classList.add('hidden');
+  document.getElementById('view-learn').classList.add('hidden');
   document.getElementById('view-wizard').classList.remove('hidden');
   state.step = 0;
   renderProgress();
@@ -1176,6 +1324,7 @@ function onSimSlider(val){
 const revealObserver = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
 }, {threshold:0.15});
+window.__revealObs = revealObserver;
 document.addEventListener('DOMContentLoaded', ()=>{
   document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
   const d = new Date(TAX_RULES.lastVerified);
